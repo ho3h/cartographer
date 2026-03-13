@@ -4,6 +4,8 @@
 
 Cartographer is an AI-powered knowledge extraction tool that conducts deep, conversational interviews and converts them into a queryable knowledge graph stored in Neo4j. The graph renders in real time as a 3D neural synapse visualization — neurons coalesce into existence, axon connections grow organically, and synaptic particles stream along relationships.
 
+No fixed schema. No predefined ontology. The graph structure emerges from what you say.
+
 The result is a **thought cloud** — a persistent, structured knowledge artifact that any AI agent can use to understand how you think, work, and create.
 
 ## Quick Start
@@ -12,6 +14,7 @@ The result is a **thought cloud** — a persistent, structured knowledge artifac
 
 - [Node.js](https://nodejs.org/) 18+
 - An API key for [Google Gemini](https://aistudio.google.com/), or [Ollama](https://ollama.com/) running locally
+- Neo4j is **auto-provisioned** on startup — no manual database setup required
 
 ### Setup
 
@@ -27,7 +30,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Neo4j is **auto-provisioned** on startup via [`neo4j-local`](https://github.com/johnymontana/neo4j-local) — no manual database setup required. On first run, the Neo4j binary and JRE are downloaded and cached (~500 MB). Subsequent starts take ~5-10 seconds.
+On first run, the Neo4j binary and JRE are downloaded and cached via [`neo4j-local`](https://github.com/johnymontana/neo4j-local) (~500 MB). Subsequent starts take ~5-10 seconds.
 
 Open [http://localhost:3000](http://localhost:3000), then go to [/settings](http://localhost:3000/settings) to select your LLM provider and model. Settings are stored in your browser's localStorage — API keys never leave your machine.
 
@@ -45,30 +48,28 @@ If port 7687 is already occupied when the app starts, Cartographer will connect 
 
 ## Features
 
-- **3D neural synapse visualization** — InstancedMesh neurons, tube axon connections with growth animation, 15K GPU particle streams, L-system dendrites, Bloom + Vignette post-processing
-- **Voice interview modes** — "Let me talk" (monologue with adaptive chunked extraction) and "Ask me questions" (Q&A) via Web Speech API
-- **Real-time knowledge extraction** — Zod-validated entity/relationship extraction with smart entity resolution (fuzzy matching, acronyms, aliases, confidence scoring)
-- **Post-session consolidation** — LLM reviews the full graph to merge duplicates, normalize relationship types, and infer missing connections
-- **Emergent schema** — ontology types are first-class graph nodes that evolve as the conversation progresses; entities carry probabilistic type hypotheses
-- **Sentiment tracking** — 8 dimensions (frustrated, excited, curious, etc.) with intensity, tracked per-entity
-- **Multi-format export** — Cypher, JSON-LD, GraphML, structured prompt, thought cloud, PNG screenshot
-- **Session management** — create, resume, search, and delete sessions with entity/message counts
-- **Multiple LLM providers** — Gemini, Ollama with a unified adapter interface
-- **Gap analysis** — identifies unexplored knowledge regions adjacent to what's been mapped
-- **Recording replay** — load audio (Whisper) or text files and replay through the extraction pipeline
-- **Debug mode** — structured logging with a collapsible debug panel and Neo4j-persisted logs
+### Live Knowledge Extraction
+- **Real-time entity & relationship extraction** — Zod-validated extraction with smart entity resolution (fuzzy matching, acronym detection, alias tracking, confidence-scored type hypotheses)
+- **Emergent dynamic ontology** — entity and relationship types are first-class graph nodes that evolve as the conversation progresses; no predefined schema required
+- **Two-phase LLM output** — conversational response streams to you in real time while structured JSON extraction buffers behind a delimiter
+- **Post-session consolidation** — after you finish, the LLM reviews the full graph to merge duplicates, normalize types, and infer missing connections
 
-## Tech Stack
+### Input Modes
+- **Voice: "Let me talk"** — monologue mode with adaptive chunked extraction
+- **Voice: "Ask me questions"** — Q&A mode where the AI drives the interview
+- **Text input** — type directly in the chat overlay
+- **Recording replay** — load audio files (transcribed via Whisper) or text files and replay through the extraction pipeline
 
-- **Framework**: Next.js 16 (App Router), TypeScript, React 19
-- **3D Visualization**: Three.js via @react-three/fiber + @react-three/drei
-- **Graph Database**: Neo4j (Bolt driver)
-- **State Management**: Zustand
-- **Styling**: Tailwind CSS v4 + custom GLSL shaders
-- **Validation**: Zod
+### Visualization
+- **3D neural synapse view** (default) — InstancedMesh neurons with custom GLSL shaders, CatmullRom tube axon connections with growth animation, 15K GPU-pooled particle streams, L-system dendrites, Bloom + Vignette post-processing
+- **Topographic map view** — terrain-based visualization with heightmaps, rivers, territory labels, and sentiment color mapping
+- **Whiteboard view** (experimental) — Excalidraw-based 2D graph layout
 
-## Export Formats
+### Intelligence
+- **Sentiment tracking** — 8 dimensions (frustrated, excited, curious, anxious, conflicted, resigned, proud, neutral) with intensity scores, tracked per entity
+- **Gap analysis** — identifies unexplored knowledge regions adjacent to what's been mapped, surfacing what the AI hasn't asked yet
 
+### Export
 | Format | Extension | Description |
 |--------|-----------|-------------|
 | Cypher | `.cypher` | Neo4j CREATE statements, re-importable into any instance |
@@ -77,6 +78,21 @@ If port 7687 is already occupied when the app starts, Cartographer will connect 
 | Structured Prompt | `.md` | Markdown optimized for LLM context windows |
 | Thought Cloud | `.md` | AI-generated session summary for downstream agents |
 | Screenshot | `.png` | PNG capture of the 3D visualization |
+
+### Other
+- **Session management** — create, resume, search, and delete sessions with entity/message counts
+- **Node detail panel** — click any entity to inspect its properties, types, sentiment, and relationships
+- **Debug mode** — structured session-scoped logging with a collapsible debug panel and Neo4j-persisted logs
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router), TypeScript, React 19
+- **3D Visualization**: Three.js via @react-three/fiber + @react-three/drei + custom GLSL shaders
+- **Graph Database**: Neo4j (Bolt driver, auto-provisioned via neo4j-local)
+- **LLM Providers**: Google Gemini, Ollama (pluggable adapter interface)
+- **State Management**: Zustand
+- **Styling**: Tailwind CSS v4
+- **Validation**: Zod
 
 ## Documentation
 
