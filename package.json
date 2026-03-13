@@ -1,0 +1,62 @@
+{
+  "name": "cartographer",
+  "version": "0.1.0",
+  "description": "AI knowledge mapping through conversation, visualized as a 3D neural network",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ho3h/cartographer.git"
+  },
+  "homepage": "https://github.com/ho3h/cartographer",
+  "keywords": [
+    "knowledge-graph",
+    "neo4j",
+    "three.js",
+    "ai",
+    "llm",
+    "visualization",
+    "nextjs"
+  ],
+  "author": "Theo Hopkinson",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.0",
+    "@fontsource/roboto-mono": "^5.2.8",
+    "@johnymontana/neo4j-local": "^0.2.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "@react-three/postprocessing": "^3.0.4",
+    "d3-delaunay": "^6.0.4",
+    "d3-force-3d": "^3.0.6",
+    "neo4j-driver": "^6.0.1",
+    "next": "16.1.6",
+    "openai": "^6.25.0",
+    "postprocessing": "^6.38.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.183.1",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/d3-delaunay": "^6.0.4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.183.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
